@@ -1,4 +1,4 @@
-from cleaner import clean_text, is_valid_rating
+from cleaner import clean_text, is_valid_rating, remove_duplicate_reviews
 
 def test_clean_text_remove_extra_spaces():
     assert clean_text(" Very late  delivery ")== "Very late delivery"
@@ -23,5 +23,11 @@ def test_is_valid_rating_limits():
     assert is_valid_rating("1") == True
     assert is_valid_rating("5") == True
     assert is_valid_rating("6") == False
+
+
+def test_remove_duplicate_reviews():
+    reviews = ["great product", "Not Good", "Great Product", "not  Good"]
+    expected = ["great product", "Not Good"]
+    assert remove_duplicate_reviews(reviews) == expected
 
 
